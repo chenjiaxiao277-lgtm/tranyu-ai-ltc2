@@ -7,8 +7,5 @@
 ## 项目目录结构 (Directory Structure)
 ```
 ├── apps/                         # 业务应用层
-│   ├── admin-web/                # 管理后台 (配置可视化流程、用户权限)
-│   ├── portal-web/               # 用户主入口 (一体化协同看板)
-│   └── mobile-app/               # 移动端协同工具
 ├── docs/                         # 项目文档 (需求、标准化规范)
 ```
