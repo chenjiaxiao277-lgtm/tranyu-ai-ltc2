@@ -1,0 +1,12 @@
+:root {
+  --ltc-color-primary: #2457d6;
+  --ltc-color-primary-dark: #173b9b;
+  --ltc-color-bg: #f4f6fa;
+  --ltc-color-surface: #ffffff;
+  --ltc-color-text: #172033;
+  --ltc-color-muted: #697386;
+  --ltc-border: #e4e8f0;
+  --ltc-radius: 10px;
+  --el-color-primary: var(--ltc-color-primary);
+  --el-border-radius-base: 8px;
+}

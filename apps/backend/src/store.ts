@@ -6,12 +6,13 @@ class InMemoryStore {
   logs: AuditLog[] = [];
 
   constructor() {
-    // seed an admin user for convenience
+    // Seed a local test administrator. Keep only the scrypt hash in source.
     const now = new Date();
     this.users.push({
       id: randomUUID(),
-      email: 'admin@example.com',
-      passwordHash: '',
+      email: 'admin',
+      passwordHash:
+        'da8925779af69587f38500e980121df9:813b6baa486112ff05c5a395202fa02e3dacbf96364d09b98d4821d9759aee2a42dfdbd3a8898e783ae565dd21345f406dfdcc4c59f2b7712eddf37014a90442',
       roles: ['admin'],
       status: 'active',
       createdAt: now,

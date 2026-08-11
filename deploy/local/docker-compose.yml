@@ -1,0 +1,39 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: tranyu-ltc-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: tranyu_ltc
+      MYSQL_USER: ltc
+      MYSQL_PASSWORD: ${LTC_LOCAL_MYSQL_PASSWORD:?请设置 LTC_LOCAL_MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${LTC_LOCAL_MYSQL_ROOT_PASSWORD:?请设置 LTC_LOCAL_MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    ports:
+      - "${LTC_LOCAL_MYSQL_PORT:-13306}:3306"
+    volumes:
+      - tranyu_ltc_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${LTC_LOCAL_MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: tranyu-ltc-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${LTC_LOCAL_REDIS_PASSWORD}"]
+    ports:
+      - "${LTC_LOCAL_REDIS_PORT:-16380}:6379"
+    volumes:
+      - tranyu_ltc_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${LTC_LOCAL_REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tranyu_ltc_mysql_data:
+  tranyu_ltc_redis_data:
